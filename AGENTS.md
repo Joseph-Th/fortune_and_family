@@ -58,7 +58,7 @@ Run automation without disrupting the desktop. Stop task-owned processes, releas
 
 ### AG-11 Git: `main`, commit, push (hard)
 
-Work on `main`; branches or worktrees only when asked. Commit and push verified work unless told not to. Stage task-owned paths explicitly in dirty trees and never discard or sweep in unrelated work.
+Work on `main`; branches/worktrees only when asked. Commit and push verified work unless told not to. Stage only task-owned paths; preserve unrelated work. Never stash ignored artifacts (`git stash -a` / `--all`); scope temporary stashes to source paths.
 
 ### AG-12 Current docs describe the present
 
@@ -68,15 +68,9 @@ Update the authority for changed behavior. Keep history and session notes out of
 
 Use repository-owned local verification. Never create, enable, invoke, or push `.github/workflows/`.
 
-### Optional workspace accelerator
+### AG-14 Use SpannerCG before blind search
 
-Use native navigation first. If cold-start routing is still expensive or ambiguous, run:
-
-```text
-python ../tools/agent_context.py brief fortune_and_family <task ...>
-```
-
-It returns bounded authority, verification, and likely-source evidence. Tool output is evidence, not authority. Use `python ../tools/agent_context.py --help` only when a specific unresolved question justifies a deeper probe. No shared analysis command is a prerequisite to editing.
+In repos with `.spannercg/`, call `spannercg_explore` (MCP) or `spannercg explore "<symbol or question>"` (do not pipe through `head`; output is already bounded and source follows the summary) before grep or full-file reads. For follow-ups use `spannercg callers|callees|impact|affected|query "<sym>"` instead of `grep`/`awk`/`sed`. Run `spannercg sync` after material changes. Read narrow slices directly when file and line range are known.
 <!-- workspace-contract:end -->
 
 ## Profiles
