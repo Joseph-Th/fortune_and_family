@@ -67,10 +67,6 @@ Update the authority for changed behavior. Keep history and session notes out of
 ### AG-13 CI is local; GitHub Actions are banned (hard)
 
 Use repository-owned local verification. Never create, enable, invoke, or push `.github/workflows/`.
-
-### AG-14 Use SpannerCG before blind search
-
-In repos with `.spannercg/`, call `spannercg_explore` (MCP) or `spannercg explore "<symbol or question>"` (do not pipe through `head`; output is already bounded and source follows the summary) before grep or full-file reads. For follow-ups use `spannercg callers|callees|impact|affected|query "<sym>"` instead of `grep`/`awk`/`sed`. Run `spannercg sync` after material changes. Read narrow slices directly when file and line range are known.
 <!-- workspace-contract:end -->
 
 ## Profiles
